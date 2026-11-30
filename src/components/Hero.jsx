@@ -1,0 +1,103 @@
+import { ArrowRight } from 'lucide-react';
+import './Hero.css';
+
+export default function Hero() {
+  const handleScroll = (href) => {
+    const target = document.querySelector(href);
+    if (target) {
+      const offset = window.innerWidth <= 768 ? 72 : 88;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <section id="home" className="hero" aria-label="Hero">
+      {/* Animated aurora background layer */}
+      <div className="hero__bg" aria-hidden="true">
+        <div className="hero__orb-1" />
+        <div className="hero__orb-2" />
+        <div className="hero__orb-3" />
+      </div>
+
+      <div className="container hero__inner">
+        {/* Left column: copy (first on mobile) */}
+        <div className="hero__copy">
+          <p className="eyebrow eyebrow--accent hero__eyebrow">
+            Software as a Service · International
+          </p>
+
+          <h1 className="hero__headline display-heading">
+            Software for<br />
+            <em>growth,</em> not<br />
+            decoration.
+          </h1>
+
+          <p className="hero__subtext">
+            We design and build affordable software to solve real business
+            problems, earn customer trust, and drive measurable growth for
+            companies around the world.
+          </p>
+
+          <div className="hero__actions">
+            <button
+              className="btn btn--primary"
+              onClick={() => handleScroll('#contact')}
+              id="hero-cta-primary"
+              aria-label="Get in touch"
+            >
+              Get in Touch
+            </button>
+            <button
+              className="btn btn--ghost-dark"
+              onClick={() => handleScroll('#services')}
+              id="hero-cta-secondary"
+              aria-label="Explore our services"
+            >
+              Our Services <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Right column: mascot showcase (below text on mobile) */}
+        <div className="hero__visual">
+          {/* Floating glow orb behind card */}
+          <div className="hero__visual-orb" aria-hidden="true" />
+
+          <div className="hero__visual-card">
+            <div className="hero__visual-media">
+              <img
+                src="/stick-mascot-hero.jpg"
+                alt="stick_dev mascot seated on a laptop surrounded by software interface cards"
+                className="hero__mascot-hero-img"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+
+            <div className="hero__visual-caption">
+              <div className="hero__visual-mark">
+                <span className="hero__visual-mark-display">Software</span>
+                <span className="hero__visual-mark-accent">+</span>
+                <span className="hero__visual-mark-display">Business</span>
+              </div>
+              <div className="hero__visual-subtext">
+                Growth · Design · Service
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom scroll anchor */}
+      <div className="hero__bottom">
+        <div className="container">
+          <div className="hero__scroll-hint">
+            <div className="hero__scroll-line" aria-hidden="true" />
+            <span className="hero__scroll-text">Scroll to explore</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

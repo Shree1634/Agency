@@ -1,0 +1,22 @@
+/* App.css ------------------------------------------------- */
+
+/* Skip link for keyboard/screen reader accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 999;
+  background: var(--color-accent);
+  color: #FFFFFF;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(3, 26, 49, 0.3);
+  transition: top var(--duration-md) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
