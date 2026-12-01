@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { HERO_CONTENT } from '../data/siteContent';
 import './Hero.css';
 
 export default function Hero() {
@@ -24,19 +25,17 @@ export default function Hero() {
         {/* Left column: copy (first on mobile) */}
         <div className="hero__copy">
           <p className="eyebrow hero__eyebrow">
-            Software as a Service · International
+            {HERO_CONTENT.eyebrow}
           </p>
 
           <h1 className="hero__headline display-heading">
-            Software for<br />
-            <em>growth,</em> not<br />
-            decoration.
+            {HERO_CONTENT.headlineLead}<br />
+            <em>{HERO_CONTENT.headlineEmphasis}</em> {HERO_CONTENT.headlineMid}<br />
+            {HERO_CONTENT.headlineEnd}
           </h1>
 
           <p className="hero__subtext">
-            We design and build affordable software to solve real business
-            problems, earn customer trust, and drive measurable growth for
-            companies around the world.
+            {HERO_CONTENT.subtext}
           </p>
 
           <div className="hero__actions">
@@ -46,7 +45,7 @@ export default function Hero() {
               id="hero-cta-primary"
               aria-label="Get in touch"
             >
-              Get in Touch
+              {HERO_CONTENT.primaryCta}
             </button>
             <button
               className="btn btn--outline"
@@ -54,7 +53,7 @@ export default function Hero() {
               id="hero-cta-secondary"
               aria-label="Explore our services"
             >
-              Our Services <ArrowRight size={16} aria-hidden="true" />
+              {HERO_CONTENT.secondaryCta} <ArrowRight size={16} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -89,12 +88,12 @@ export default function Hero() {
 
             <div className="hero__visual-caption">
               <div className="hero__visual-mark">
-                <span className="hero__visual-mark-display">Software</span>
+                <span className="hero__visual-mark-display">{HERO_CONTENT.visualLabelLeft}</span>
                 <span className="hero__visual-mark-accent">+</span>
-                <span className="hero__visual-mark-display">Business</span>
+                <span className="hero__visual-mark-display">{HERO_CONTENT.visualLabelRight}</span>
               </div>
               <div className="hero__visual-subtext">
-                Growth · Design · Service
+                {HERO_CONTENT.visualSubtext}
               </div>
             </div>
           </div>
@@ -110,7 +109,7 @@ export default function Hero() {
               <span className="hero__scroll-seg hero__scroll-seg--coral" />
               <span className="hero__scroll-seg hero__scroll-seg--amber" />
             </div>
-            <span className="hero__scroll-text">Scroll to explore</span>
+            <span className="hero__scroll-text">{HERO_CONTENT.scrollHint}</span>
           </div>
         </div>
       </div>

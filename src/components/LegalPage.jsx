@@ -1,13 +1,16 @@
 import { ArrowLeft } from 'lucide-react';
+import { BRAND } from '../data/siteContent';
 import './LegalPage.css';
 
-const EMAIL_ADDRESS = 'stick.dev26@gmail.com';
-
-export default function LegalPage({ type, onNavigate }) {
+export default function LegalPage({ type, onNavigate, experience = 'studio' }) {
   const isPrivacy = type === 'privacy';
+  const isHospitality = experience === 'hospitality';
 
   return (
-    <section className="section legal-page canvas-ivory" aria-labelledby="legal-heading">
+    <section
+      className={`section legal-page ${isHospitality ? 'exp-hospitality h-canvas-cream legal-page--hospitality' : 'canvas-ivory'}`}
+      aria-labelledby="legal-heading"
+    >
       <div className="container legal-page__container">
         <a
           href="/"
@@ -21,8 +24,14 @@ export default function LegalPage({ type, onNavigate }) {
         </a>
 
         <div className="legal-page__card">
-          <p className="eyebrow">Legal</p>
-          <h1 id="legal-heading" className="section-heading legal-page__title">
+          <p className={isHospitality ? 'h-eyebrow' : 'eyebrow'}>
+            {isHospitality && <span className="h-eyebrow__diamond" aria-hidden="true" />}
+            Legal
+          </p>
+          <h1
+            id="legal-heading"
+            className={`${isHospitality ? 'h-section-heading' : 'section-heading'} legal-page__title`}
+          >
             {isPrivacy ? 'Privacy Policy' : 'Terms & Conditions'}
           </h1>
           <p className="legal-page__updated">Last updated: November 2026</p>
@@ -54,7 +63,7 @@ export default function LegalPage({ type, onNavigate }) {
               <p>
                 You may request access to, correction of, or deletion of any personal
                 information you have shared with us at any time by emailing{' '}
-                <a href={`mailto:${EMAIL_ADDRESS}`}>{EMAIL_ADDRESS}</a>.
+                <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>.
               </p>
             </div>
           ) : (
@@ -91,7 +100,7 @@ export default function LegalPage({ type, onNavigate }) {
               <h2>5. Contact</h2>
               <p>
                 Questions regarding these Terms &amp; Conditions can be sent to{' '}
-                <a href={`mailto:${EMAIL_ADDRESS}`}>{EMAIL_ADDRESS}</a>.
+                <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>.
               </p>
             </div>
           )}

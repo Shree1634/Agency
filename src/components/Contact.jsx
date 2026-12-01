@@ -1,9 +1,6 @@
 import { Mail, ArrowUpRight, Clock, Globe } from 'lucide-react';
+import { BRAND, CONTACT_CONTENT } from '../data/siteContent';
 import './Contact.css';
-
-const INSTAGRAM_URL =
-  'https://www.instagram.com/stick_dev?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==';
-const EMAIL_ADDRESS = 'stick.dev26@gmail.com';
 
 const InstagramIcon = () => (
   <svg
@@ -30,17 +27,15 @@ export default function Contact() {
         <div className="contact__layout">
           {/* Left: info + crisp metadata tiles */}
           <div className="contact__left">
-            <p className="eyebrow">Get in Touch</p>
+            <p className="eyebrow">{CONTACT_CONTENT.eyebrow}</p>
             <h2
               className="section-heading contact__heading"
               id="contact-heading"
             >
-              Let's discuss<br />your project.
+              {CONTACT_CONTENT.headingLine1}<br />{CONTACT_CONTENT.headingLine2}
             </h2>
             <p className="contact__subtext">
-              Whether you have a clear brief or a business problem you want to
-              solve with software, reach out directly and we will follow up
-              promptly.
+              {CONTACT_CONTENT.subtext}
             </p>
 
             <div className="contact__meta-grid">
@@ -50,7 +45,7 @@ export default function Contact() {
                 </span>
                 <div>
                   <p className="contact__info-label">Response time</p>
-                  <p className="contact__info-value">1-2 business days</p>
+                  <p className="contact__info-value">{BRAND.responseTime}</p>
                 </div>
               </div>
               <div className="contact__info contact__info--mint">
@@ -59,7 +54,7 @@ export default function Contact() {
                 </span>
                 <div>
                   <p className="contact__info-label">Serving businesses</p>
-                  <p className="contact__info-value">Globally</p>
+                  <p className="contact__info-value">{BRAND.serving}</p>
                 </div>
               </div>
             </div>
@@ -69,9 +64,9 @@ export default function Contact() {
           <div className="contact__right">
             <div className="contact__channels">
               <a
-                href={`mailto:${EMAIL_ADDRESS}`}
+                href={`mailto:${BRAND.email}`}
                 className="contact__channel-card contact__channel-card--blue"
-                aria-label={`Email stick_dev at ${EMAIL_ADDRESS}`}
+                aria-label={`Email stick_dev at ${BRAND.email}`}
               >
                 <div className="contact__channel-top">
                   <span className="contact__channel-icon" aria-hidden="true">
@@ -82,16 +77,16 @@ export default function Contact() {
                   </span>
                 </div>
                 <div className="contact__channel-body">
-                  <p className="contact__channel-label">Gmail</p>
-                  <h3 className="contact__channel-title">{EMAIL_ADDRESS}</h3>
+                  <p className="contact__channel-label">{CONTACT_CONTENT.channels.email.label}</p>
+                  <h3 className="contact__channel-title">{BRAND.email}</h3>
                   <p className="contact__channel-desc">
-                    Send us your goals, timeline, or questions directly by email.
+                    {CONTACT_CONTENT.channels.email.description}
                   </p>
                 </div>
               </a>
 
               <a
-                href={INSTAGRAM_URL}
+                href={BRAND.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contact__channel-card contact__channel-card--coral"
@@ -106,10 +101,10 @@ export default function Contact() {
                   </span>
                 </div>
                 <div className="contact__channel-body">
-                  <p className="contact__channel-label">Instagram</p>
-                  <h3 className="contact__channel-title">@stick_dev</h3>
+                  <p className="contact__channel-label">{CONTACT_CONTENT.channels.instagram.label}</p>
+                  <h3 className="contact__channel-title">{BRAND.instagramHandle}</h3>
                   <p className="contact__channel-desc">
-                    Follow our updates or send a direct message to start a conversation.
+                    {CONTACT_CONTENT.channels.instagram.description}
                   </p>
                 </div>
               </a>

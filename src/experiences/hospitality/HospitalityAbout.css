@@ -1,0 +1,188 @@
+/* Hospitality About Manifesto ------------------------------- */
+.h-about {
+  position: relative;
+  overflow-x: clip;
+}
+
+.h-about__layout {
+  display: grid;
+  grid-template-columns: 1.7fr 2.6fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.h-about__left {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-8));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.h-about__heading {
+  line-height: 1.08;
+}
+
+.h-about__photo-card {
+  background-color: var(--h-espresso-soft);
+  border: 1px solid var(--h-rule-cream);
+  border-radius: var(--h-radius-md);
+  padding: var(--space-3);
+  box-shadow: var(--h-shadow-dark);
+}
+
+.h-about__photo-frame {
+  border-radius: var(--h-radius-xs);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.h-about__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  transition: transform 380ms var(--h-ease);
+}
+
+.h-about__photo-card:hover .h-about__photo {
+  transform: scale(1.03);
+}
+
+.h-about__caption {
+  margin-top: var(--space-3);
+  font-family: var(--h-font-display);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--h-ink-cream-subtle);
+}
+
+/* Right Column */
+.h-about__right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.h-about__manifesto {
+  position: relative;
+  background-color: var(--h-espresso-soft);
+  border: 1px solid var(--h-rule-cream);
+  border-radius: var(--h-radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--h-shadow-dark);
+}
+
+.h-about__manifesto::before {
+  content: '';
+  position: absolute;
+  top: var(--space-6);
+  bottom: var(--space-6);
+  left: 0;
+  width: 4px;
+  border-radius: 0 2px 2px 0;
+  background-color: var(--h-terracotta);
+}
+
+.h-about__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.h-about__copy p {
+  font-size: 1rem;
+  line-height: 1.82;
+  color: var(--h-ink-cream-muted);
+}
+
+.h-about__copy p:first-child {
+  font-family: var(--h-font-display);
+  font-size: 1.32rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--h-warm-white);
+}
+
+/* Pillars Grid */
+.h-about__pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.h-pillar {
+  --p-accent: var(--h-terracotta);
+
+  position: relative;
+  background-color: var(--h-espresso-soft);
+  border: 1px solid var(--h-rule-cream);
+  border-top: 4px solid var(--p-accent);
+  border-radius: var(--h-radius-md);
+  padding: var(--space-6);
+  transition:
+    border-color 200ms var(--h-ease),
+    transform 180ms var(--h-ease);
+}
+
+.h-pillar--terracotta { --p-accent: var(--h-terracotta); }
+.h-pillar--sage       { --p-accent: var(--h-sage); }
+.h-pillar--butter     { --p-accent: var(--h-butter); }
+
+.h-pillar:hover {
+  border-color: var(--p-accent);
+  transform: translateY(-2px);
+}
+
+.h-pillar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--h-radius-xs);
+  background-color: var(--h-espresso);
+  border: 1px solid var(--h-rule-cream);
+  color: var(--p-accent);
+  margin-bottom: var(--space-4);
+}
+
+.h-pillar__title {
+  font-family: var(--h-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--h-warm-white);
+  margin-bottom: var(--space-2);
+}
+
+.h-pillar__text {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--h-ink-cream-muted);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .h-about__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  .h-about__left {
+    position: static;
+  }
+
+  .h-about__photo-card {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .h-about__manifesto {
+    padding: var(--space-6);
+  }
+
+  .h-about__pillars {
+    grid-template-columns: 1fr;
+  }
+}

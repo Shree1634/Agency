@@ -8,6 +8,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { steps } from '../data/process';
+import { PROCESS_SECTION } from '../data/siteContent';
 import './Process.css';
 
 const STEP_ICONS = {
@@ -35,12 +36,12 @@ export default function Process() {
         {/* Header with subtle 6-stage colour progression strip */}
         <div className="process__header">
           <div>
-            <p className="eyebrow eyebrow--amber">How We Work</p>
+            <p className="eyebrow eyebrow--amber">{PROCESS_SECTION.eyebrow}</p>
             <h2
               className="section-heading process__heading"
               id="process-heading"
             >
-              A structured path<br />from discovery to launch.
+              {PROCESS_SECTION.headingLine1}<br />{PROCESS_SECTION.headingLine2}
             </h2>
           </div>
 

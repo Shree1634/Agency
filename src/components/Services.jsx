@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { services } from '../data/services';
+import { SERVICES_SECTION } from '../data/siteContent';
 import './Services.css';
 
 const SERVICE_ICONS = {
@@ -39,14 +40,13 @@ export default function Services() {
         {/* Header */}
         <div className="services__header">
           <div className="services__header-left">
-            <p className="eyebrow eyebrow--blue">What We Do</p>
+            <p className="eyebrow eyebrow--blue">{SERVICES_SECTION.eyebrow}</p>
             <h2 className="section-heading services__heading" id="services-heading">
-              Services designed<br />to move your business forward.
+              {SERVICES_SECTION.headingLine1}<br />{SERVICES_SECTION.headingLine2}
             </h2>
           </div>
           <p className="services__intro">
-            Every service we offer is built to promote business growth and improve
-            your business's online presence.
+            {SERVICES_SECTION.intro}
           </p>
         </div>
 
