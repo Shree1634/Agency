@@ -1,17 +1,19 @@
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect } from 'react';
 import { MotionConfig, LayoutGroup, AnimatePresence, motion } from 'motion/react';
 import Navbar from './components/Navbar';
+import ExperiencePullRope from './components/ExperiencePullRope';
 import Footer from './components/Footer';
 import LegalPage from './components/LegalPage';
-import { HospitalityFooter } from './experiences/hospitality/HospitalityContactFooter';
+import { DiningFooter } from './experiences/dining/DiningContactFooter';
 import {
+  EXPERIENCES,
   EXPERIENCE_MAP,
   DEFAULT_EXPERIENCE_ID,
   getInitialExperience,
   normalizeExperienceId,
   persistExperience,
 } from './experiences/registry';
-import './experiences/hospitality/hospitality.css';
+import './experiences/dining/dining.css';
 import './App.css';
 
 function normalizePath(pathname) {
@@ -41,8 +43,8 @@ export default function App() {
       document.title = 'Privacy Policy | stick_dev';
     } else if (route === '/terms') {
       document.title = 'Terms & Conditions | stick_dev';
-    } else if (experience === 'hospitality') {
-      document.title = 'stick_dev | Hospitality Experience';
+    } else if (experience === 'dining') {
+      document.title = 'stick_dev | Dining Experience';
     } else {
       document.title = 'stick_dev | Software as a Service for Business Growth';
     }
@@ -62,6 +64,12 @@ export default function App() {
     if (valid === experience) return;
     setExperience(valid);
     persistExperience(valid);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('exp') || url.searchParams.has('experience')) {
+      url.searchParams.delete('exp');
+      url.searchParams.delete('experience');
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    }
     if (window.scrollY > 40) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -82,17 +90,22 @@ export default function App() {
           route={route}
           onNavigate={navigate}
           experience={experience}
-          onSwitchExperience={handleSwitchExperience}
+        />
+
+        <ExperiencePullRope
+          experience={experience}
+          experiences={EXPERIENCES}
+          onSwitch={handleSwitchExperience}
         />
 
         <main id="main-content">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={`${route}-${experience}`}
-              initial={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             >
               {isLegalRoute ? (
                 <>
@@ -101,28 +114,16 @@ export default function App() {
                     onNavigate={navigate}
                     experience={experience}
                   />
-                  {experience === 'hospitality' ? (
-                    <div className="exp-hospitality">
-                      <HospitalityFooter onNavigate={navigate} />
+                  {experience === 'dining' ? (
+                    <div className="exp-dining">
+                      <DiningFooter onNavigate={navigate} />
                     </div>
                   ) : (
                     <Footer onNavigate={navigate} />
                   )}
                 </>
               ) : (
-                <Suspense
-                  fallback={
-                    <div
-                      style={{
-                        minHeight: '100vh',
-                        backgroundColor:
-                          experience === 'hospitality' ? '#F8F3E9' : '#F8F5EF',
-                      }}
-                    />
-                  }
-                >
-                  <ActiveExperience onNavigate={navigate} />
-                </Suspense>
+                <ActiveExperience onNavigate={navigate} />
               )}
             </motion.div>
           </AnimatePresence>

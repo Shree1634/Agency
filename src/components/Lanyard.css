@@ -1,0 +1,47 @@
+.lanyard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lanyard-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.lanyard-hit-proxy {
+  position: absolute;
+  top: 90px;
+  right: 12px;
+  width: 72px;
+  height: 100px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 8px;
+}
+
+.pull-rope--dragging .lanyard-hit-proxy,
+.pull-rope--dragging .lanyard-canvas {
+  cursor: grabbing;
+}
+
+.lanyard-hit-proxy[aria-disabled='true'] {
+  cursor: wait;
+}
+
+.lanyard-hit-proxy:focus-visible {
+  outline: 2px solid #477BDB;
+  outline-offset: 2px;
+  background-color: rgba(71, 123, 219, 0.08);
+}

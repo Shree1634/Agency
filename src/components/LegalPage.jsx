@@ -4,11 +4,11 @@ import './LegalPage.css';
 
 export default function LegalPage({ type, onNavigate, experience = 'studio' }) {
   const isPrivacy = type === 'privacy';
-  const isHospitality = experience === 'hospitality';
+  const isDining = experience === 'dining';
 
   return (
     <section
-      className={`section legal-page ${isHospitality ? 'exp-hospitality h-canvas-cream legal-page--hospitality' : 'canvas-ivory'}`}
+      className={`section legal-page ${isDining ? 'exp-dining d-canvas-cream legal-page--dining' : 'canvas-ivory'}`}
       aria-labelledby="legal-heading"
     >
       <div className="container legal-page__container">
@@ -24,13 +24,13 @@ export default function LegalPage({ type, onNavigate, experience = 'studio' }) {
         </a>
 
         <div className="legal-page__card">
-          <p className={isHospitality ? 'h-eyebrow' : 'eyebrow'}>
-            {isHospitality && <span className="h-eyebrow__diamond" aria-hidden="true" />}
+          <p className={isDining ? 'd-eyebrow' : 'eyebrow'}>
+            {isDining && <span className="d-eyebrow__diamond" aria-hidden="true" />}
             Legal
           </p>
           <h1
             id="legal-heading"
-            className={`${isHospitality ? 'h-section-heading' : 'section-heading'} legal-page__title`}
+            className={`${isDining ? 'd-section-heading' : 'section-heading'} legal-page__title`}
           >
             {isPrivacy ? 'Privacy Policy' : 'Terms & Conditions'}
           </h1>

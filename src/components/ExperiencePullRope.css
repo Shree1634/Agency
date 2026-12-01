@@ -1,0 +1,32 @@
+/* Top-right fixed React Bits Lanyard WebGL stage (transparent pixels remain non-blocking) */
+.pull-rope {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 120;
+  width: min(680px, 100vw);
+  height: min(620px, 90vh);
+  pointer-events: none;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (max-width: 1290px) {
+  .pull-rope {
+    width: min(560px, 100vw);
+    height: min(560px, 88vh);
+  }
+}
+
+@media (max-width: 768px) {
+  .pull-rope {
+    width: min(420px, 100vw);
+    height: 500px;
+  }
+}
+
+@media (max-width: 420px) {
+  .pull-rope {
+    width: min(360px, 100vw);
+    height: 480px;
+  }
+}

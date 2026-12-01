@@ -1,0 +1,290 @@
+/* =========================================================
+   stick_dev - Dining Experience Design System (Botanical Luxury)
+   Warm Cream #F8F3E9 | Espresso #30231F | Forest #24382B
+   Olive #59684A | Soft Moss #A1A58A | Antique Brass #A88B59
+   Terracotta #C96E52 | Sage #87977A | Butter #E9C878 | Burgundy #754B4B
+   ========================================================= */
+
+.exp-dining {
+  /* Core Dining Surfaces */
+  --d-cream:             #F8F3E9;
+  --d-cream-deep:        #EFE6D5;
+  --d-warm-white:        #FFFDF8;
+  --d-espresso:          #30231F;
+  --d-espresso-soft:     #3D2E29;
+  --d-espresso-deep:     #221815;
+
+  /* Luxury Botanical Surfaces & Accents */
+  --d-forest:            #24382B;
+  --d-forest-soft:       #2F4738;
+  --d-forest-deep:       #18271E;
+  --d-forest-tint:       #EBF0EC;
+  --d-forest-border:     rgba(36, 56, 43, 0.34);
+
+  --d-olive:             #59684A;
+  --d-olive-ink:         #404D34;
+  --d-olive-tint:        #EFF2EC;
+  --d-olive-border:      rgba(89, 104, 74, 0.42);
+
+  --d-moss:              #A1A58A;
+  --d-moss-ink:          #4A4F38;
+  --d-moss-tint:         #F3F4EE;
+  --d-moss-border:       rgba(161, 165, 138, 0.55);
+
+  --d-brass:             #A88B59;
+  --d-brass-ink:         #6B532B;
+  --d-brass-tint:        #F7F2E6;
+  --d-brass-border:      rgba(168, 139, 89, 0.52);
+
+  /* Editorial Terracotta, Sage, Butter, Burgundy Accents */
+  --d-terracotta:        #C96E52;
+  --d-terracotta-cta:    #A34A30;
+  --d-terracotta-hover:  #8C3D25;
+  --d-terracotta-ink:    #964128;
+  --d-terracotta-tint:   #FBF0EC;
+  --d-terracotta-border: rgba(201, 110, 82, 0.42);
+
+  --d-sage:              #87977A;
+  --d-sage-ink:          #435439;
+  --d-sage-tint:         #F0F4ED;
+  --d-sage-border:       rgba(135, 151, 122, 0.48);
+
+  --d-butter:            #E9C878;
+  --d-butter-hover:      #DFBA62;
+  --d-butter-ink:        #735208;
+  --d-butter-tint:       #FCF6E3;
+  --d-butter-border:     rgba(233, 200, 120, 0.72);
+
+  --d-burgundy:          #754B4B;
+  --d-burgundy-soft:     #855858;
+  --d-burgundy-ink:      #6A4040;
+  --d-burgundy-tint:     #F6ECEC;
+  --d-burgundy-border:   rgba(117, 75, 75, 0.36);
+
+  /* Accessible Typographic Ink Tokens */
+  --d-ink:               #30231F;
+  --d-ink-muted:         #594943;
+  --d-ink-faint:         #6B5A53;
+  --d-ink-cream:         #F8F3E9;
+  --d-ink-cream-muted:   #E4DACB;
+  --d-ink-cream-subtle:  #C9BBA8;
+
+  /* Print Rules & Framing */
+  --d-rule:              rgba(48, 35, 31, 0.14);
+  --d-rule-strong:       rgba(48, 35, 31, 0.24);
+  --d-rule-cream:        rgba(248, 243, 233, 0.18);
+  --d-rule-brass:        rgba(168, 139, 89, 0.36);
+
+  /* Typography */
+  --d-font-display:      'Fraunces', Georgia, 'Times New Roman', serif;
+  --d-font-sans:         'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Consistent Editorial Radii (no 9999px pills) */
+  --d-radius-xs:         4px;
+  --d-radius-sm:         6px;
+  --d-radius-md:         10px;
+  --d-radius-lg:         14px;
+
+  /* Soft Paper & Editorial Shadows */
+  --d-shadow-sm:         0 2px 10px rgba(48, 35, 31, 0.05);
+  --d-shadow-md:         0 10px 28px rgba(48, 35, 31, 0.08), 0 1px 3px rgba(48, 35, 31, 0.04);
+  --d-shadow-lg:         0 18px 42px rgba(24, 39, 30, 0.16), 0 2px 8px rgba(24, 39, 30, 0.06);
+  --d-shadow-dark:       0 18px 44px rgba(18, 26, 20, 0.36);
+
+  /* Transitions */
+  --d-ease:              cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: var(--d-font-sans);
+  color: var(--d-ink);
+  background-color: var(--d-cream);
+}
+
+/* Global root adjustments when Dining experience is active */
+html[data-experience='dining'] body {
+  background-color: #F8F3E9;
+  color: #30231F;
+}
+
+html[data-experience='dining'] ::-webkit-scrollbar-track {
+  background: #F8F3E9;
+}
+
+html[data-experience='dining'] ::-webkit-scrollbar-thumb {
+  background: rgba(36, 56, 43, 0.34);
+}
+
+html[data-experience='dining'] ::-webkit-scrollbar-thumb:hover {
+  background: #24382B;
+}
+
+html[data-experience='dining'] :focus-visible {
+  outline: 2px solid #A88B59;
+  outline-offset: 3px;
+}
+
+/* Shared Dining Canvas Primitives */
+.d-canvas-cream {
+  position: relative;
+  background-color: var(--d-cream);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(233, 200, 120, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(89, 104, 74, 0.09) 0%, transparent 45%);
+}
+
+.d-canvas-oat {
+  position: relative;
+  background-color: var(--d-cream-deep);
+}
+
+.d-canvas-paper {
+  position: relative;
+  background-color: var(--d-warm-white);
+}
+
+.d-canvas-espresso {
+  position: relative;
+  background-color: var(--d-espresso);
+  color: var(--d-ink-cream);
+}
+
+.d-canvas-forest {
+  position: relative;
+  background-color: var(--d-forest);
+  color: var(--d-ink-cream);
+}
+
+.d-canvas-burgundy {
+  position: relative;
+  background-color: var(--d-burgundy);
+  color: var(--d-ink-cream);
+}
+
+.d-hairline-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--d-rule);
+}
+
+/* Editorial Eyebrow */
+.d-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--d-font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--d-terracotta-ink);
+}
+
+.d-eyebrow--sage  { color: var(--d-olive-ink); }
+.d-eyebrow--brass { color: var(--d-brass-ink); }
+.d-eyebrow--cream { color: var(--d-butter); }
+
+.d-eyebrow__diamond {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background-color: currentColor;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Editorial Display Headings */
+.d-section-heading {
+  font-family: var(--d-font-display);
+  font-size: clamp(2.1rem, 4.1vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--d-ink);
+  font-variation-settings: 'opsz' 72, 'SOFT' 40;
+}
+
+.d-section-heading em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--d-terracotta-ink);
+}
+
+.d-section-heading--cream {
+  color: var(--d-warm-white);
+}
+
+.d-section-heading--cream em {
+  color: var(--d-butter);
+}
+
+@media (max-width: 768px) {
+  .d-section-heading {
+    font-size: clamp(1.85rem, 6.5vw, 2.35rem);
+  }
+}
+
+/* Action Buttons (zero pill 9999px radii) */
+.d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--d-font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.85rem 1.55rem;
+  border-radius: var(--d-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 220ms var(--d-ease),
+    border-color 220ms var(--d-ease),
+    color 220ms var(--d-ease),
+    box-shadow 220ms var(--d-ease),
+    transform 160ms var(--d-ease);
+}
+
+.d-btn:active {
+  transform: scale(0.985);
+}
+
+.d-btn--terracotta {
+  background-color: var(--d-terracotta-cta);
+  color: var(--d-warm-white);
+  border: 1px solid var(--d-terracotta-cta);
+  box-shadow: 0 6px 18px rgba(163, 74, 48, 0.24);
+}
+
+.d-btn--terracotta:hover {
+  background-color: var(--d-terracotta-hover);
+  border-color: var(--d-terracotta-hover);
+  box-shadow: 0 10px 24px rgba(140, 61, 37, 0.3);
+  transform: translateY(-1px);
+}
+
+.d-btn--cream-glass {
+  background-color: rgba(248, 243, 233, 0.14);
+  color: var(--d-warm-white);
+  border: 1px solid rgba(248, 243, 233, 0.42);
+}
+
+.d-btn--cream-glass:hover {
+  background-color: var(--d-warm-white);
+  color: var(--d-forest-deep);
+  border-color: var(--d-warm-white);
+  transform: translateY(-1px);
+}
+
+.d-btn--butter {
+  background-color: var(--d-butter);
+  color: var(--d-espresso);
+  border: 1px solid var(--d-butter);
+  box-shadow: 0 8px 22px rgba(24, 17, 15, 0.26);
+}
+
+.d-btn--butter:hover {
+  background-color: var(--d-butter-hover);
+  border-color: var(--d-butter-hover);
+  transform: translateY(-1px);
+}

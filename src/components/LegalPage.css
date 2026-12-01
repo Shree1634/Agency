@@ -92,40 +92,40 @@
   }
 }
 
-/* Hospitality Theme Override */
-.legal-page--hospitality .legal-page__back {
+/* Dining Theme Override */
+.legal-page--dining .legal-page__back {
   color: #30231F;
 }
 
-.legal-page--hospitality .legal-page__back::after {
+.legal-page--dining .legal-page__back::after {
   background: #964128;
 }
 
-.legal-page--hospitality .legal-page__card {
+.legal-page--dining .legal-page__card {
   background-color: #FFFDF8;
   border: 1px solid rgba(48, 35, 31, 0.16);
   box-shadow: 0 12px 32px rgba(48, 35, 31, 0.08);
   border-radius: 10px;
 }
 
-.legal-page--hospitality .legal-page__card::before {
+.legal-page--dining .legal-page__card::before {
   background-color: #C96E52;
 }
 
-.legal-page--hospitality .legal-page__title,
-.legal-page--hospitality .legal-page__body h2 {
+.legal-page--dining .legal-page__title,
+.legal-page--dining .legal-page__body h2 {
   font-family: 'Fraunces', Georgia, serif;
   color: #30231F;
 }
 
-.legal-page--hospitality .legal-page__updated {
+.legal-page--dining .legal-page__updated {
   color: #6B5A53;
 }
 
-.legal-page--hospitality .legal-page__body p {
+.legal-page--dining .legal-page__body p {
   color: #594943;
 }
 
-.legal-page--hospitality .legal-page__body a {
+.legal-page--dining .legal-page__body a {
   color: #964128;
 }

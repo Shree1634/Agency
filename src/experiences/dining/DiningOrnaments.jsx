@@ -75,13 +75,3 @@ export function MenuCrestSeal({ size = 58 }) {
     </svg>
   );
 }
-
-export function DiamondDivider({ className = '' }) {
-  return (
-    <div className={`h-diamond-divider ${className}`} aria-hidden="true">
-      <span className="h-diamond-divider__line" />
-      <span className="h-diamond-divider__mark" />
-      <span className="h-diamond-divider__line" />
-    </div>
-  );
-}

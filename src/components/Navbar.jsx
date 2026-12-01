@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { BRAND } from '../data/siteContent';
-import { EXPERIENCES } from '../experiences/registry';
 import StickmanMark from './StickmanMark';
 import './Navbar.css';
 
@@ -14,13 +13,12 @@ export default function Navbar({
   onNavigate,
   route = '/',
   experience = 'studio',
-  onSwitchExperience,
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
-  const isHospitality = experience === 'hospitality';
+  const isDining = experience === 'dining';
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -29,31 +27,63 @@ export default function Navbar({
     restDelta: 0.001,
   });
 
-  /* Scroll state & active section tracking ---------------------- */
+  /* Scroll state & active section tracking (cached offsets, zero scroll reflows) */
   useEffect(() => {
-    const updateOnScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 20);
+    let sectionOffsets = [];
+    let rafId = 0;
 
+    const measureSections = () => {
       const sections = document.querySelectorAll('section[id]');
-      if (!sections.length) {
-        setActiveSection('');
+      sectionOffsets = Array.from(sections, (sec) => ({
+        id: sec.id,
+        top: sec.offsetTop,
+      }));
+    };
+
+    const evaluateScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      const nextScrolled = y > 20;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+
+      if (!sectionOffsets.length) {
+        setActiveSection((prev) => (prev === '' ? prev : ''));
         return;
       }
 
       const marker = y + window.innerHeight * 0.35;
       let current = 'home';
-      sections.forEach((sec) => {
-        if (sec.offsetTop <= marker) {
-          current = sec.id;
+      for (let i = 0; i < sectionOffsets.length; i++) {
+        if (sectionOffsets[i].top <= marker) {
+          current = sectionOffsets[i].id;
         }
-      });
-      setActiveSection(current);
+      }
+      setActiveSection((prev) => (prev === current ? prev : current));
     };
 
-    updateOnScroll();
-    window.addEventListener('scroll', updateOnScroll, { passive: true });
-    return () => window.removeEventListener('scroll', updateOnScroll);
+    const scheduleScrollCheck = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(evaluateScroll);
+      }
+    };
+
+    measureSections();
+    evaluateScroll();
+
+    const ro = new ResizeObserver(() => {
+      measureSections();
+      scheduleScrollCheck();
+    });
+    if (document.body) {
+      ro.observe(document.body);
+    }
+
+    window.addEventListener('scroll', scheduleScrollCheck, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      ro.disconnect();
+      window.removeEventListener('scroll', scheduleScrollCheck);
+    };
   }, [route, experience]);
 
   /* Escape key handler & body scroll lock ----------------------- */
@@ -101,18 +131,10 @@ export default function Navbar({
     }
   };
 
-  const handleExperienceChange = (nextId) => {
-    if (nextId !== experience && onSwitchExperience) {
-      onSwitchExperience(nextId);
-    }
-  };
-
   return (
     <>
-      <motion.header
-        layout
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className={`navbar ${scrolled ? 'navbar--scrolled' : ''} ${isHospitality ? 'navbar--hospitality' : ''}`}
+      <header
+        className={`navbar ${scrolled ? 'navbar--scrolled' : ''} ${isDining ? 'navbar--dining' : ''}`}
         role="banner"
       >
         <div className="navbar__inner">
@@ -131,38 +153,6 @@ export default function Navbar({
             </motion.span>
           </a>
 
-          {/* Experience Switcher */}
-          <div
-            className="exp-switch"
-            role="group"
-            aria-label="Visual experience switcher"
-          >
-            {EXPERIENCES.map((exp) => {
-              const active = exp.id === experience;
-              return (
-                <button
-                  key={exp.id}
-                  type="button"
-                  onClick={() => handleExperienceChange(exp.id)}
-                  className={`exp-switch__btn ${active ? 'exp-switch__btn--active' : ''}`}
-                  aria-pressed={active}
-                  title={`Switch to ${exp.name} experience`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="exp-switch-pill"
-                      className="exp-switch__indicator"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="exp-switch__num" aria-hidden="true">{exp.number}</span>
-                  <span className="exp-switch__label">{exp.shortLabel}</span>
-                </button>
-              );
-            })}
-          </div>
-
           {/* Desktop nav */}
           <nav className="navbar__links" aria-label="Primary navigation">
             {BRAND.navLinks.map((link) => {
@@ -175,7 +165,7 @@ export default function Navbar({
                   onClick={(e) => handleNavClick(e, link.href)}
                 >
                   {link.label}
-                  {active && isHospitality && (
+                  {active && isDining && (
                     <motion.span
                       layoutId="h-nav-underline"
                       className="navbar__link-bar"
@@ -191,13 +181,13 @@ export default function Navbar({
           {/* CTA */}
           <a
             href="#contact"
-            className={`btn ${isHospitality ? 'navbar__cta--hospitality' : 'btn--primary'} navbar__cta`}
+            className={`btn ${isDining ? 'navbar__cta--dining' : 'btn--primary'} navbar__cta`}
             onClick={(e) => handleNavClick(e, '#contact')}
           >
             Get in Touch
           </a>
 
-          {/* Mobile hamburger */}
+          {/* Mobile hamburger (offset away from right-edge lamp pull cord) */}
           <button
             type="button"
             className="navbar__hamburger"
@@ -210,52 +200,23 @@ export default function Navbar({
           </button>
         </div>
 
-        {/* Reading progress hairline in Hospitality experience */}
-        {isHospitality && route === '/' && (
+        {/* Reading progress hairline in Dining experience */}
+        {isDining && route === '/' && (
           <motion.div
             className="navbar__progress"
             style={{ scaleX: smoothProgress }}
             aria-hidden="true"
           />
         )}
-      </motion.header>
+      </header>
 
       {/* Mobile menu rendered outside header so backdrop-filter does not clip fixed drawer */}
       <div
         id="mobile-nav"
-        className={`navbar__mobile ${menuOpen ? 'navbar__mobile--open' : ''} ${isHospitality ? 'navbar__mobile--hospitality' : ''}`}
+        className={`navbar__mobile ${menuOpen ? 'navbar__mobile--open' : ''} ${isDining ? 'navbar__mobile--dining' : ''}`}
         aria-hidden={!menuOpen}
       >
         <nav className="navbar__mobile-links" aria-label="Mobile navigation">
-          {/* Mobile Experience Selector */}
-          <div className="navbar__mobile-exp">
-            <span className="navbar__mobile-exp-title">Visual Experience</span>
-            <div className="navbar__mobile-exp-list">
-              {EXPERIENCES.map((exp) => {
-                const active = exp.id === experience;
-                return (
-                  <button
-                    key={exp.id}
-                    type="button"
-                    className={`navbar__mobile-exp-card ${active ? 'navbar__mobile-exp-card--active' : ''}`}
-                    onClick={() => {
-                      handleExperienceChange(exp.id);
-                      setMenuOpen(false);
-                    }}
-                    tabIndex={menuOpen ? 0 : -1}
-                    aria-pressed={active}
-                  >
-                    <span className="navbar__mobile-exp-head">
-                      <span>{exp.number}</span>
-                      <span>{exp.name}</span>
-                    </span>
-                    <span className="navbar__mobile-exp-sub">{exp.tagline}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           {BRAND.navLinks.map((link) => (
             <a
               key={link.href}
@@ -269,7 +230,7 @@ export default function Navbar({
           ))}
           <a
             href="#contact"
-            className={`btn ${isHospitality ? 'navbar__cta--hospitality' : 'btn--primary'} navbar__mobile-cta`}
+            className={`btn ${isDining ? 'navbar__cta--dining' : 'btn--primary'} navbar__mobile-cta`}
             onClick={(e) => handleNavClick(e, '#contact')}
             tabIndex={menuOpen ? 0 : -1}
           >

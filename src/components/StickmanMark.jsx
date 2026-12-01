@@ -1,8 +1,8 @@
 export default function StickmanMark({ size = 20, experience = 'studio' }) {
-  const isHospitality = experience === 'hospitality';
-  const bodyFill = isHospitality ? '#30231F' : '#202A35';
-  const strokeColor = isHospitality ? '#C96E52' : '#477BDB';
-  const eyeColor = isHospitality ? '#E9C878' : '#79BFA6';
+  const isDining = experience === 'dining';
+  const bodyFill = isDining ? '#30231F' : '#202A35';
+  const strokeColor = isDining ? '#C96E52' : '#477BDB';
+  const eyeColor = isDining ? '#E9C878' : '#79BFA6';
 
   return (
     <svg

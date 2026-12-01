@@ -1,10 +1,16 @@
-import { lazy } from 'react';
-
-const StudioExperience = lazy(() => import('./studio/StudioExperience.jsx'));
-const HospitalityExperience = lazy(() => import('./hospitality/HospitalityExperience.jsx'));
+import StudioExperience from './studio/StudioExperience.jsx';
+import DiningExperience from './dining/DiningExperience.jsx';
 
 export const DEFAULT_EXPERIENCE_ID = 'studio';
 export const EXPERIENCE_STORAGE_KEY = 'stick_dev_experience';
+
+/**
+ * Legacy identifier aliases preserved so saved LocalStorage entries
+ * and shared URLs using ?exp=hospitality resolve cleanly to canonical 'dining'.
+ */
+export const EXPERIENCE_ALIASES = {
+  hospitality: 'dining',
+};
 
 /**
  * Declarative registry of visual experiences.
@@ -21,12 +27,12 @@ export const EXPERIENCES = [
     Component: StudioExperience,
   },
   {
-    id: 'hospitality',
+    id: 'dining',
     number: '02',
-    name: 'Hospitality',
-    shortLabel: 'Hospitality',
-    tagline: 'Editorial café & restaurant craft',
-    Component: HospitalityExperience,
+    name: 'Dining',
+    shortLabel: 'Dining',
+    tagline: 'Editorial restaurant & café craft',
+    Component: DiningExperience,
   },
 ];
 
@@ -34,23 +40,37 @@ export const EXPERIENCE_MAP = Object.fromEntries(
   EXPERIENCES.map((exp) => [exp.id, exp])
 );
 
+export function resolveExperienceAlias(candidate) {
+  if (typeof candidate !== 'string') return null;
+  const cleaned = candidate.trim().toLowerCase();
+  if (!cleaned) return null;
+  if (EXPERIENCE_ALIASES[cleaned]) return EXPERIENCE_ALIASES[cleaned];
+  if (EXPERIENCE_MAP[cleaned]) return cleaned;
+  return null;
+}
+
 export function normalizeExperienceId(candidate) {
-  if (candidate && EXPERIENCE_MAP[candidate]) {
-    return candidate;
-  }
-  return DEFAULT_EXPERIENCE_ID;
+  return resolveExperienceAlias(candidate) || DEFAULT_EXPERIENCE_ID;
 }
 
 export function getInitialExperience() {
   try {
     const params = new URLSearchParams(window.location.search);
     const fromQuery = params.get('exp') || params.get('experience');
-    if (fromQuery && EXPERIENCE_MAP[fromQuery]) {
-      return fromQuery;
+    const resolvedQuery = resolveExperienceAlias(fromQuery);
+    if (resolvedQuery) {
+      persistExperience(resolvedQuery);
+      return resolvedQuery;
     }
+
     const stored = window.localStorage.getItem(EXPERIENCE_STORAGE_KEY);
-    if (stored && EXPERIENCE_MAP[stored]) {
-      return stored;
+    const resolvedStored = resolveExperienceAlias(stored);
+    if (resolvedStored) {
+      // Safely migrate legacy stored aliases (e.g. 'hospitality' -> 'dining')
+      if (stored !== resolvedStored) {
+        persistExperience(resolvedStored);
+      }
+      return resolvedStored;
     }
   } catch {
     // Storage/query unavailable
