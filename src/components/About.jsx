@@ -6,16 +6,19 @@ const pillars = [
     title: 'Global Reach',
     text: 'We work with businesses worldwide, delivering reliable software and web platforms built for international audiences.',
     iconKey: 'globe',
+    accent: 'blue',
   },
   {
     title: 'Problem-First',
     text: 'Every solution starts with identifying the exact business issue to solve and aligning on clear outcomes.',
     iconKey: 'crosshair',
+    accent: 'coral',
   },
   {
     title: 'Early-Stage Drive',
     text: 'Accessible pricing paired with full dedication, because your results are how we build our reputation.',
     iconKey: 'rocket',
+    accent: 'amber',
   },
 ];
 
@@ -27,21 +30,28 @@ const PILLAR_ICONS = {
 
 export default function About() {
   return (
-    <section id="about" className="section about" aria-labelledby="about-heading">
+    <section id="about" className="section about canvas-charcoal" aria-labelledby="about-heading">
       <div className="container about__container">
         <div className="about__layout">
           {/* Left: sticky heading */}
           <div className="about__left">
             <p className="eyebrow eyebrow--light">About Us</p>
             <h2
-              className="section-heading about__heading glass-text"
+              className="section-heading about__heading"
               id="about-heading"
             >
               Software as a Service<br />built for real<br />business growth.
             </h2>
+
+            <div className="studio-bar about__bar" aria-hidden="true">
+              <span style={{ width: '28px', backgroundColor: 'var(--color-blue)' }} />
+              <span style={{ width: '18px', backgroundColor: 'var(--color-coral)' }} />
+              <span style={{ width: '14px', backgroundColor: 'var(--color-amber)' }} />
+              <span style={{ width: '10px', backgroundColor: 'var(--color-mint)' }} />
+            </div>
           </div>
 
-          {/* Right: layered dark optical glass editorial panel + pillars */}
+          {/* Right: dark charcoal editorial panel + pillars */}
           <div className="about__right">
             <div className="about__editorial-card">
               <div className="about__copy">
@@ -73,7 +83,7 @@ export default function About() {
               {pillars.map((pillar) => {
                 const IconComponent = PILLAR_ICONS[pillar.iconKey] || Globe2;
                 return (
-                  <div key={pillar.title} className="about__value">
+                  <div key={pillar.title} className={`about__value about__value--${pillar.accent}`}>
                     <span className="about__value-icon" aria-hidden="true">
                       <IconComponent size={18} />
                     </span>

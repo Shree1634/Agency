@@ -125,7 +125,7 @@ export default function Navbar({ onNavigate, route = '/' }) {
           {/* CTA */}
           <a
             href="#contact"
-            className="btn btn--accent navbar__cta"
+            className="btn btn--primary navbar__cta"
             onClick={(e) => handleNavClick(e, '#contact')}
           >
             Get in Touch
@@ -164,7 +164,7 @@ export default function Navbar({ onNavigate, route = '/' }) {
           ))}
           <a
             href="#contact"
-            className="btn btn--accent navbar__mobile-cta"
+            className="btn btn--primary navbar__mobile-cta"
             onClick={(e) => handleNavClick(e, '#contact')}
             tabIndex={menuOpen ? 0 : -1}
           >

@@ -5,6 +5,7 @@ import {
   Terminal,
   CheckCircle2,
   Rocket,
+  ArrowRight,
 } from 'lucide-react';
 import { steps } from '../data/process';
 import './Process.css';
@@ -18,44 +19,87 @@ const STEP_ICONS = {
   '06': Rocket,
 };
 
+const STEP_THEMES = {
+  '01': 'blue',
+  '02': 'lavender',
+  '03': 'coral',
+  '04': 'amber',
+  '05': 'mint',
+  '06': 'launch',
+};
+
 export default function Process() {
   return (
-    <section id="process" className="section section--alt process canvas-light--alt" aria-labelledby="process-heading">
+    <section id="process" className="section process canvas-white" aria-labelledby="process-heading">
       <div className="container process__container">
-        {/* Header */}
+        {/* Header with subtle 6-stage colour progression strip */}
         <div className="process__header">
-          <p className="eyebrow">How We Work</p>
-          <h2
-            className="section-heading process__heading glass-text--dark"
-            id="process-heading"
-          >
-            A structured path<br />from discovery to launch.
-          </h2>
+          <div>
+            <p className="eyebrow eyebrow--amber">How We Work</p>
+            <h2
+              className="section-heading process__heading"
+              id="process-heading"
+            >
+              A structured path<br />from discovery to launch.
+            </h2>
+          </div>
+
+          <div className="process__legend" aria-hidden="true">
+            {steps.map((s) => (
+              <span
+                key={s.number}
+                className={`process__legend-pill process__legend-pill--${STEP_THEMES[s.number]}`}
+              >
+                <span className="process__legend-num">{s.number}</span>
+                <span className="process__legend-label">{s.title}</span>
+              </span>
+            ))}
+          </div>
         </div>
 
-        {/* 3x2 Frosted Glass Bento Grid */}
+        {/* 3x2 Studio Journey Grid */}
         <div className="process__grid" role="list" aria-label="Project process steps">
-          {steps.map((step) => {
+          {steps.map((step, index) => {
             const IconComponent = STEP_ICONS[step.number] || Compass;
+            const theme = STEP_THEMES[step.number] || 'blue';
+            const stepIndex = index + 1;
 
             return (
               <article
                 key={step.number}
-                className="process-step"
+                className={`process-step process-step--${theme}`}
                 role="listitem"
               >
                 <div className="process-step__top">
                   <div className="process-step__marker" aria-hidden="true">
                     <span className="process-step__number">{step.number}</span>
                   </div>
-                  <span className="process-step__icon" aria-hidden="true">
-                    <IconComponent size={18} />
-                  </span>
+
+                  <div className="process-step__right-meta">
+                    <span className="process-step__icon" aria-hidden="true">
+                      <IconComponent size={18} />
+                    </span>
+                    {stepIndex < steps.length && (
+                      <span className="process-step__next" aria-hidden="true">
+                        <ArrowRight size={14} />
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="process-step__content">
                   <h3 className="process-step__title">{step.title}</h3>
                   <p className="process-step__description">{step.description}</p>
+                </div>
+
+                {/* Subtle 6-segment progression track */}
+                <div className="process-step__progress" aria-hidden="true">
+                  {steps.map((_, segIndex) => (
+                    <span
+                      key={segIndex}
+                      className={`process-step__seg ${segIndex < stepIndex ? 'process-step__seg--filled' : ''}`}
+                    />
+                  ))}
                 </div>
               </article>
             );

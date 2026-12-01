@@ -7,7 +7,7 @@ export default function LegalPage({ type, onNavigate }) {
   const isPrivacy = type === 'privacy';
 
   return (
-    <section className="section legal-page canvas-light" aria-labelledby="legal-heading">
+    <section className="section legal-page canvas-ivory" aria-labelledby="legal-heading">
       <div className="container legal-page__container">
         <a
           href="/"

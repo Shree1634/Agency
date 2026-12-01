@@ -12,18 +12,18 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="hero" aria-label="Hero">
-      {/* Animated aurora background layer */}
-      <div className="hero__bg" aria-hidden="true">
-        <div className="hero__orb-1" />
-        <div className="hero__orb-2" />
-        <div className="hero__orb-3" />
+    <section id="home" className="hero canvas-ivory" aria-label="Hero">
+      {/* Restrained geometric studio accents */}
+      <div className="hero__geo" aria-hidden="true">
+        <span className="hero__geo-block hero__geo-block--blue" />
+        <span className="hero__geo-block hero__geo-block--amber" />
+        <span className="hero__geo-block hero__geo-block--mint" />
       </div>
 
       <div className="container hero__inner">
         {/* Left column: copy (first on mobile) */}
         <div className="hero__copy">
-          <p className="eyebrow eyebrow--accent hero__eyebrow">
+          <p className="eyebrow hero__eyebrow">
             Software as a Service · International
           </p>
 
@@ -49,7 +49,7 @@ export default function Hero() {
               Get in Touch
             </button>
             <button
-              className="btn btn--ghost-dark"
+              className="btn btn--outline"
               onClick={() => handleScroll('#services')}
               id="hero-cta-secondary"
               aria-label="Explore our services"
@@ -61,10 +61,22 @@ export default function Hero() {
 
         {/* Right column: mascot showcase (below text on mobile) */}
         <div className="hero__visual">
-          {/* Floating glow orb behind card */}
-          <div className="hero__visual-orb" aria-hidden="true" />
-
           <div className="hero__visual-card">
+            {/* Restrained UI-inspired window header bar */}
+            <div className="hero__visual-chrome" aria-hidden="true">
+              <div className="hero__visual-dots">
+                <span className="hero__dot hero__dot--coral" />
+                <span className="hero__dot hero__dot--amber" />
+                <span className="hero__dot hero__dot--mint" />
+              </div>
+              <div className="hero__visual-palette">
+                <span className="hero__swatch hero__swatch--blue" />
+                <span className="hero__swatch hero__swatch--coral" />
+                <span className="hero__swatch hero__swatch--amber" />
+                <span className="hero__swatch hero__swatch--mint" />
+              </div>
+            </div>
+
             <div className="hero__visual-media">
               <img
                 src="/stick-mascot-hero.jpg"
@@ -93,7 +105,11 @@ export default function Hero() {
       <div className="hero__bottom">
         <div className="container">
           <div className="hero__scroll-hint">
-            <div className="hero__scroll-line" aria-hidden="true" />
+            <div className="hero__scroll-bar" aria-hidden="true">
+              <span className="hero__scroll-seg hero__scroll-seg--blue" />
+              <span className="hero__scroll-seg hero__scroll-seg--coral" />
+              <span className="hero__scroll-seg hero__scroll-seg--amber" />
+            </div>
             <span className="hero__scroll-text">Scroll to explore</span>
           </div>
         </div>

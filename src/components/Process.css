@@ -10,14 +10,62 @@
 }
 
 .process__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
   margin-bottom: var(--space-12);
 }
 
 .process__heading {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
 }
 
-/* 3x2 Frosted Glass Bento Grid */
+/* Horizontal Stage Progression Legend */
+.process__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.process__legend-pill {
+  --leg-accent: var(--color-blue);
+  --leg-tint:   var(--color-blue-tint);
+  --leg-ink:    var(--color-blue-ink);
+  --leg-border: var(--color-blue-border);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--leg-tint);
+  border: 1px solid var(--leg-border);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-charcoal);
+}
+
+.process__legend-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--leg-ink);
+}
+
+.process__legend-pill--blue     { --leg-accent: var(--color-blue);     --leg-tint: var(--color-blue-tint);     --leg-ink: var(--color-blue-ink);     --leg-border: var(--color-blue-border); }
+.process__legend-pill--lavender { --leg-accent: var(--color-lavender); --leg-tint: var(--color-lavender-tint); --leg-ink: var(--color-lavender-ink); --leg-border: var(--color-lavender-border); }
+.process__legend-pill--coral    { --leg-accent: var(--color-coral);    --leg-tint: var(--color-coral-tint);    --leg-ink: var(--color-coral-ink);    --leg-border: var(--color-coral-border); }
+.process__legend-pill--amber    { --leg-accent: var(--color-amber);    --leg-tint: var(--color-amber-tint);    --leg-ink: var(--color-amber-ink);    --leg-border: var(--color-amber-border); }
+.process__legend-pill--mint     { --leg-accent: var(--color-mint);     --leg-tint: var(--color-mint-tint);     --leg-ink: var(--color-mint-ink);     --leg-border: var(--color-mint-border); }
+.process__legend-pill--launch   {
+  background-color: var(--color-charcoal);
+  border-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+.process__legend-pill--launch .process__legend-num {
+  color: var(--color-pink);
+}
+
+/* 3x2 Studio Grid */
 .process__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -25,29 +73,72 @@
 }
 
 .process-step {
+  --step-accent: var(--color-blue);
+  --step-tint:   var(--color-blue-tint);
+  --step-ink:    var(--color-blue-ink);
+  --step-border: var(--color-blue-border);
+
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
   padding: var(--space-6);
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(220, 234, 244, 0.62) 100%
-  );
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-  backdrop-filter: blur(24px) saturate(170%);
-  border: 1px solid rgba(139, 185, 217, 0.5);
-  border-radius: var(--radius-glass);
-  box-shadow:
-    0 16px 40px rgba(3, 26, 49, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(139, 185, 217, 0.1);
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: background var(--duration-md) var(--ease-out),
-              box-shadow var(--duration-md) var(--ease-out),
-              border-color var(--duration-md) var(--ease-out),
-              transform var(--duration-md) var(--ease-out);
+  transition:
+    border-color var(--duration-md) var(--ease-out),
+    box-shadow var(--duration-md) var(--ease-out),
+    transform var(--duration-sm) var(--ease-out);
+}
+
+.process-step--blue {
+  --step-accent: var(--color-blue);
+  --step-tint:   var(--color-blue-tint);
+  --step-ink:    var(--color-blue-ink);
+  --step-border: var(--color-blue-border);
+}
+
+.process-step--lavender {
+  --step-accent: var(--color-lavender);
+  --step-tint:   var(--color-lavender-tint);
+  --step-ink:    var(--color-lavender-ink);
+  --step-border: var(--color-lavender-border);
+}
+
+.process-step--coral {
+  --step-accent: var(--color-coral);
+  --step-tint:   var(--color-coral-tint);
+  --step-ink:    var(--color-coral-ink);
+  --step-border: var(--color-coral-border);
+}
+
+.process-step--amber {
+  --step-accent: var(--color-amber);
+  --step-tint:   var(--color-amber-tint);
+  --step-ink:    var(--color-amber-ink);
+  --step-border: var(--color-amber-border);
+}
+
+.process-step--mint {
+  --step-accent: var(--color-mint);
+  --step-tint:   var(--color-mint-tint);
+  --step-ink:    var(--color-mint-ink);
+  --step-border: var(--color-mint-border);
+}
+
+.process-step--launch {
+  --step-accent: var(--color-pink);
+  --step-tint:   var(--color-pink-tint);
+  --step-ink:    var(--color-pink-ink);
+  --step-border: var(--color-pink-border);
+
+  background-color: var(--color-charcoal);
+  border-color: rgba(248, 245, 239, 0.14);
+  box-shadow: var(--shadow-dark);
+  color: var(--color-text-dark);
 }
 
 .process-step::before {
@@ -56,28 +147,19 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-glacier) 100%);
-  opacity: 0;
-  transition: opacity var(--duration-md) var(--ease-out);
+  height: 4px;
+  background-color: var(--step-accent);
 }
 
 .process-step:hover {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(220, 234, 244, 0.78) 100%
-  );
-  box-shadow:
-    0 22px 52px rgba(3, 26, 49, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 0 32px rgba(139, 185, 217, 0.12);
-  border-color: rgba(139, 185, 217, 0.88);
-  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--step-accent);
+  transform: translateY(-2px);
 }
 
-.process-step:hover::before {
-  opacity: 1;
+.process-step--launch:hover {
+  box-shadow: 0 16px 38px rgba(15, 21, 28, 0.34);
+  border-color: var(--color-pink);
 }
 
 .process-step__top {
@@ -87,47 +169,39 @@
   gap: var(--space-3);
 }
 
-/* Luminous Glacier Blue rounded-square badge with glow pulse */
 .process-step__marker {
-  width: 46px;
-  height: 46px;
-  border-radius: var(--radius-badge);
-  background: linear-gradient(
-    135deg,
-    rgba(139, 185, 217, 0.52) 0%,
-    rgba(220, 234, 244, 0.92) 100%
-  );
-  border: 1px solid rgba(139, 185, 217, 0.76);
-  box-shadow:
-    0 0 18px rgba(139, 185, 217, 0.38),
-    0 6px 16px rgba(3, 26, 49, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--step-tint);
+  border: 1px solid var(--step-border);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  animation: glowPulse 4s ease-in-out infinite;
-  transition: border-color var(--duration-md) var(--ease-out),
-              background var(--duration-md) var(--ease-out),
-              box-shadow var(--duration-md) var(--ease-out);
 }
 
-.process-step:hover .process-step__marker {
-  border-color: var(--color-accent);
-  background: linear-gradient(135deg, rgba(214, 41, 53, 0.16) 0%, rgba(220, 234, 244, 0.95) 100%);
-  box-shadow:
-    0 0 24px rgba(214, 41, 53, 0.3),
-    0 8px 20px rgba(3, 26, 49, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  animation: none;
+.process-step--launch .process-step__marker {
+  background-color: var(--color-pink);
+  border-color: var(--color-pink);
 }
 
 .process-step__number {
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--color-navy);
+  color: var(--step-ink);
   letter-spacing: 0.04em;
+}
+
+.process-step--launch .process-step__number {
+  color: var(--color-charcoal);
+}
+
+.process-step__right-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .process-step__icon {
@@ -136,19 +210,23 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-glass-sm);
-  background: rgba(3, 26, 49, 0.06);
-  border: 1px solid rgba(3, 26, 49, 0.1);
-  color: var(--color-navy);
-  transition: color var(--duration-md) var(--ease-out),
-              background var(--duration-md) var(--ease-out),
-              border-color var(--duration-md) var(--ease-out);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-rule);
+  color: var(--color-charcoal);
 }
 
-.process-step:hover .process-step__icon {
-  color: var(--color-accent-text);
-  background: rgba(214, 41, 53, 0.1);
-  border-color: rgba(214, 41, 53, 0.28);
+.process-step--launch .process-step__icon {
+  background-color: var(--color-charcoal-soft);
+  border-color: rgba(248, 245, 239, 0.14);
+  color: var(--color-pink);
+}
+
+.process-step__next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-faint);
 }
 
 /* Step content */
@@ -161,8 +239,12 @@
   font-size: var(--text-xl);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--color-text);
+  color: var(--color-charcoal);
   margin-bottom: var(--space-3);
+}
+
+.process-step--launch .process-step__title {
+  color: var(--color-white);
 }
 
 .process-step__description {
@@ -170,6 +252,36 @@
   line-height: 1.75;
   color: var(--color-text-muted);
   font-weight: 400;
+}
+
+.process-step--launch .process-step__description {
+  color: var(--color-text-dark-muted);
+}
+
+/* Segmented Progression Bar */
+.process-step__progress {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  padding-top: var(--space-2);
+}
+
+.process-step__seg {
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(32, 42, 53, 0.1);
+}
+
+.process-step--launch .process-step__seg {
+  background-color: rgba(248, 245, 239, 0.14);
+}
+
+.process-step__seg--filled {
+  background-color: var(--step-accent);
+}
+
+.process-step--launch .process-step__seg--filled {
+  background-color: var(--color-pink);
 }
 
 /* Responsive */

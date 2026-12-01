@@ -45,13 +45,19 @@ const handleSectionLink = (href, onNavigate) => {
 
 export default function Footer({ onNavigate }) {
   return (
-    <footer className="footer canvas-dark" role="contentinfo" aria-label="Site footer">
+    <footer className="footer canvas-charcoal" role="contentinfo" aria-label="Site footer">
       {/* Pre-footer CTA bar */}
       <div className="footer__cta-bar">
         <div className="container">
           <div className="footer__cta-card">
+            <div className="footer__cta-accent" aria-hidden="true">
+              <span style={{ backgroundColor: 'var(--color-blue)' }} />
+              <span style={{ backgroundColor: 'var(--color-coral)' }} />
+              <span style={{ backgroundColor: 'var(--color-amber)' }} />
+              <span style={{ backgroundColor: 'var(--color-mint)' }} />
+            </div>
             <div className="footer__cta-text">
-              <p className="eyebrow eyebrow--accent">Ready to get started?</p>
+              <p className="eyebrow eyebrow--light">Ready to get started?</p>
               <h2 className="footer__cta-heading">
                 Let's build software<br />
                 <em>worth showing off.</em>
@@ -59,7 +65,7 @@ export default function Footer({ onNavigate }) {
             </div>
             <a
               href="#contact"
-              className="btn btn--accent footer__cta-btn"
+              className="btn btn--amber footer__cta-btn"
               onClick={(e) => { e.preventDefault(); handleSectionLink('#contact', onNavigate); }}
               id="footer-cta"
               aria-label="Get in touch"

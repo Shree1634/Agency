@@ -25,10 +25,10 @@ const InstagramIcon = () => (
 
 export default function Contact() {
   return (
-    <section id="contact" className="section contact canvas-light" aria-labelledby="contact-heading">
+    <section id="contact" className="section contact canvas-ivory" aria-labelledby="contact-heading">
       <div className="container contact__container">
         <div className="contact__layout">
-          {/* Left: info + frosted mini glass metadata tiles */}
+          {/* Left: info + crisp metadata tiles */}
           <div className="contact__left">
             <p className="eyebrow">Get in Touch</p>
             <h2
@@ -44,7 +44,7 @@ export default function Contact() {
             </p>
 
             <div className="contact__meta-grid">
-              <div className="contact__info">
+              <div className="contact__info contact__info--amber">
                 <span className="contact__info-icon" aria-hidden="true">
                   <Clock size={16} />
                 </span>
@@ -53,7 +53,7 @@ export default function Contact() {
                   <p className="contact__info-value">1-2 business days</p>
                 </div>
               </div>
-              <div className="contact__info">
+              <div className="contact__info contact__info--mint">
                 <span className="contact__info-icon" aria-hidden="true">
                   <Globe size={16} />
                 </span>
@@ -65,12 +65,12 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Right: direct channels (no backend form) */}
+          {/* Right: direct channels */}
           <div className="contact__right">
             <div className="contact__channels">
               <a
                 href={`mailto:${EMAIL_ADDRESS}`}
-                className="contact__channel-card"
+                className="contact__channel-card contact__channel-card--blue"
                 aria-label={`Email stick_dev at ${EMAIL_ADDRESS}`}
               >
                 <div className="contact__channel-top">
@@ -94,7 +94,7 @@ export default function Contact() {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact__channel-card"
+                className="contact__channel-card contact__channel-card--coral"
                 aria-label="Message stick_dev on Instagram"
               >
                 <div className="contact__channel-top">

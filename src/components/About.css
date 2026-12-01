@@ -1,45 +1,7 @@
 /* About ---------------------------------------------------- */
 .about {
   position: relative;
-  overflow: hidden;
-  background-color: var(--color-navy);
-  background-image:
-    radial-gradient(ellipse 640px 440px at 88% 12%, rgba(139, 185, 217, 0.22), transparent 72%),
-    radial-gradient(ellipse 460px 360px at 8% 88%, rgba(214, 41, 53, 0.12), transparent 72%),
-    var(--grid-dark);
-  background-size: 100% 100%, 100% 100%, 48px 48px;
-  color: var(--color-white);
-}
-
-/* Animated aurora orbs */
-.about::before {
-  content: '';
-  position: absolute;
-  width: 500px;
-  height: 400px;
-  top: -80px;
-  right: -60px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(139, 185, 217, 0.2) 0%, transparent 70%);
-  filter: blur(32px);
-  animation: auroraA 22s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.about::after {
-  content: '';
-  position: absolute;
-  width: 380px;
-  height: 300px;
-  bottom: -60px;
-  left: -40px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(214, 41, 53, 0.1) 0%, rgba(139, 185, 217, 0.08) 50%, transparent 70%);
-  filter: blur(28px);
-  animation: auroraB 28s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 0;
+  overflow-x: clip;
 }
 
 .about__container {
@@ -60,9 +22,13 @@
 }
 
 .about__heading {
-  margin-top: var(--space-5);
-  color: var(--color-white);
+  margin-top: var(--space-4);
+  color: var(--color-text-dark);
   line-height: 1.08;
+}
+
+.about__bar {
+  margin-top: var(--space-6);
 }
 
 /* Right column */
@@ -72,35 +38,15 @@
   gap: var(--space-6);
 }
 
-/* Dark Glass Editorial Panel */
+/* Charcoal Editorial Panel */
 .about__editorial-card {
   position: relative;
-  background: linear-gradient(
-    145deg,
-    rgba(139, 185, 217, 0.16) 0%,
-    rgba(7, 35, 64, 0.72) 60%,
-    rgba(3, 26, 49, 0.88) 100%
-  );
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(139, 185, 217, 0.32);
-  border-radius: var(--radius-glass);
-  box-shadow:
-    0 24px 56px rgba(1, 10, 20, 0.5),
-    inset 0 1px 0 rgba(220, 234, 244, 0.26),
-    inset 0 -1px 0 rgba(1, 10, 20, 0.2);
+  background-color: var(--color-charcoal-soft);
+  border: 1px solid var(--color-charcoal-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-dark);
   padding: var(--space-8);
   overflow: hidden;
-  transition: border-color var(--duration-md) var(--ease-out),
-              box-shadow var(--duration-md) var(--ease-out);
-}
-
-.about__editorial-card:hover {
-  border-color: rgba(139, 185, 217, 0.52);
-  box-shadow:
-    0 28px 64px rgba(1, 10, 20, 0.58),
-    inset 0 1px 0 rgba(220, 234, 244, 0.34),
-    0 0 40px rgba(139, 185, 217, 0.1);
 }
 
 .about__editorial-card::before {
@@ -109,9 +55,9 @@
   top: var(--space-6);
   bottom: var(--space-6);
   left: 0;
-  width: 3px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, var(--color-accent) 0%, var(--color-glacier) 100%);
+  width: 4px;
+  border-radius: 0 2px 2px 0;
+  background-color: var(--color-coral);
 }
 
 .about__copy {
@@ -142,51 +88,51 @@
 }
 
 .about__value {
-  background: linear-gradient(
-    145deg,
-    rgba(139, 185, 217, 0.14) 0%,
-    rgba(9, 39, 70, 0.68) 100%
-  );
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-  backdrop-filter: blur(24px) saturate(170%);
-  border: 1px solid rgba(139, 185, 217, 0.26);
-  border-radius: var(--radius-glass);
-  box-shadow:
-    0 16px 40px rgba(1, 10, 20, 0.44),
-    inset 0 1px 0 rgba(220, 234, 244, 0.2);
+  --val-accent: var(--color-blue);
+
+  position: relative;
+  background-color: var(--color-charcoal-soft);
+  border: 1px solid var(--color-charcoal-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-dark);
   padding: var(--space-6);
   display: flex;
   flex-direction: column;
-  transition: background var(--duration-md) var(--ease-out),
-              border-color var(--duration-md) var(--ease-out),
-              box-shadow var(--duration-md) var(--ease-out),
-              transform var(--duration-md) var(--ease-out);
+  overflow: hidden;
+  transition:
+    border-color var(--duration-md) var(--ease-out),
+    transform var(--duration-sm) var(--ease-out);
+}
+
+.about__value--blue  { --val-accent: var(--color-blue); }
+.about__value--coral { --val-accent: var(--color-coral); }
+.about__value--amber { --val-accent: var(--color-amber); }
+
+.about__value::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: var(--val-accent);
 }
 
 .about__value:hover {
-  background: linear-gradient(
-    145deg,
-    rgba(139, 185, 217, 0.22) 0%,
-    rgba(9, 39, 70, 0.8) 100%
-  );
-  border-color: var(--color-glacier);
-  box-shadow:
-    0 20px 48px rgba(1, 10, 20, 0.52),
-    inset 0 1px 0 rgba(220, 234, 244, 0.3),
-    0 0 36px rgba(139, 185, 217, 0.15);
-  transform: translateY(-3px);
+  border-color: var(--val-accent);
+  transform: translateY(-2px);
 }
 
 .about__value-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-badge);
-  background: rgba(139, 185, 217, 0.16);
-  border: 1px solid rgba(139, 185, 217, 0.36);
-  color: var(--color-glacier);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-charcoal);
+  border: 1px solid var(--color-charcoal-border);
+  color: var(--val-accent);
   margin-bottom: var(--space-4);
 }
 
@@ -194,7 +140,7 @@
   font-family: var(--font-display);
   font-size: var(--text-md);
   font-weight: 700;
-  color: var(--color-text-dark-subtle);
+  color: var(--color-white);
   margin-bottom: var(--space-3);
   letter-spacing: -0.015em;
 }
@@ -213,17 +159,10 @@
     gap: var(--space-10);
   }
 
-  .about__left {
-    position: static;
-  }
+  .about__left { position: static; }
 }
 
 @media (max-width: 768px) {
-  .about__editorial-card {
-    padding: var(--space-6);
-  }
-
-  .about__values {
-    grid-template-columns: 1fr;
-  }
+  .about__editorial-card { padding: var(--space-6); }
+  .about__values { grid-template-columns: 1fr; }
 }

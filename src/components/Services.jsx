@@ -20,19 +20,27 @@ const SERVICE_ICONS = {
   '05': ShieldCheck,
 };
 
+const SERVICE_THEMES = {
+  '01': 'blue',
+  '02': 'coral',
+  '03': 'amber',
+  '04': 'mint',
+  '05': 'lavender',
+};
+
 export default function Services() {
   const [openId, setOpenId] = useState(null);
 
   const toggle = (id) => setOpenId(openId === id ? null : id);
 
   return (
-    <section id="services" className="section services canvas-light" aria-labelledby="services-heading">
+    <section id="services" className="section services canvas-white" aria-labelledby="services-heading">
       <div className="container services__container">
         {/* Header */}
         <div className="services__header">
           <div className="services__header-left">
-            <p className="eyebrow">What We Do</p>
-            <h2 className="section-heading services__heading glass-text--dark" id="services-heading">
+            <p className="eyebrow eyebrow--blue">What We Do</p>
+            <h2 className="section-heading services__heading" id="services-heading">
               Services designed<br />to move your business forward.
             </h2>
           </div>
@@ -42,17 +50,18 @@ export default function Services() {
           </p>
         </div>
 
-        {/* Services Bento Glass Accordion Grid */}
+        {/* Services Studio Accordion Grid */}
         <div className="services__grid" role="list">
           {services.map((service, index) => {
             const isOpen = openId === service.id;
             const isFeatured = index === 0;
             const IconComponent = SERVICE_ICONS[service.id] || Globe;
+            const theme = SERVICE_THEMES[service.id] || 'blue';
 
             return (
               <div
                 key={service.id}
-                className={`service-item ${isFeatured ? 'service-item--featured' : ''} ${isOpen ? 'service-item--open' : ''}`}
+                className={`service-item service-item--${theme} ${isFeatured ? 'service-item--featured' : ''} ${isOpen ? 'service-item--open' : ''}`}
                 role="listitem"
               >
                 <button
