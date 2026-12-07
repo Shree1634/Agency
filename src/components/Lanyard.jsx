@@ -745,8 +745,7 @@ const stepSimulation = (sim, dt, physics, time) => {
   let energy = body.velocity.lengthSq() + body.angular.lengthSq() * 0.25;
   for (let i = 1; i < JOINTS; i++) energy += velocities[i].lengthSq() * 0.04;
   const twistErr = Math.abs(sim.turn - sim.twist);
-  sim.calm = !grab && energy < 4e-3 && twistErr < 0.025 ? sim.calm + dt : 0;
-  sim.lowEnergy = !grab && energy < 0.14 ? (sim.lowEnergy || 0) + dt : 0;
+  sim.calm = !grab && energy < 5e-3 && twistErr < 0.025 ? sim.calm + dt : 0;
 };
 
 const Lanyard = ({
@@ -979,6 +978,7 @@ const Lanyard = ({
     let raf = 0;
     let last = performance.now();
     let time = 0;
+    let lastActiveAt = performance.now();
     let breezeUntil = performance.now() + BREEZE_ACTIVE_MS;
     let visible = true;
     let pageVisible = !document.hidden;
@@ -1029,7 +1029,9 @@ const Lanyard = ({
     };
 
     const bumpBreeze = (durationMs = BREEZE_ACTIVE_MS) => {
-      breezeUntil = performance.now() + durationMs;
+      const now = performance.now();
+      lastActiveAt = now;
+      breezeUntil = now + durationMs;
     };
 
     const paintFaces = () => {
@@ -1400,20 +1402,24 @@ const Lanyard = ({
       const springy = clamp(s.elasticity, 0, 1);
       const settle = reduced ? 0.88 : clamp(s.damping, 0, 1);
       const effBreeze = computeEffectiveBreeze(s, now, reduced);
-      // Smoothly boost tail damping once large swings enter gentle micro-sway so WebGL stops completely at idle
-      const tailDampBoost = !sim.grab && effBreeze === 0 && (sim.lowEnergy || 0) > 0.5 ? 2.4 : 0;
+      // Let release swings arc freely for ~2.1s, then progressively damp tail sway so idle WebGL hits 0 FPS cleanly
+      const elapsedSinceAction = Math.max(0, (now - lastActiveAt) / 1000);
+      const tailRamp =
+        !sim.grab && !reduced && elapsedSinceAction > 2.1
+          ? clamp((elapsedSinceAction - 2.1) / 1.1, 0, 1) * 3.4
+          : 0;
       return {
         gravity: g,
         hold: weight * mix(0.85, 2.2, springy),
         stiffness: weight * 4.5 * JOINTS,
         spring: weight * mix(0.04, 0.19, springy) * JOINTS,
         bandDamping: weight * mix(0.14, 0.04, springy) * JOINTS,
-        linearDrag: 0.16 * Math.pow(9, settle) + tailDampBoost,
-        angularDrag: 0.28 * Math.pow(8, settle) + tailDampBoost,
+        linearDrag: 0.16 * Math.pow(9, settle) + tailRamp,
+        angularDrag: 0.28 * Math.pow(8, settle) + tailRamp,
         air: 0.14,
         broadside: 0.42,
         spinAir: 0.028,
-        nodeDrag: 1.5,
+        nodeDrag: 1.5 + tailRamp,
         nodeAir: 0.95,
         twist: 26,
         twistDamping: 2.8,
@@ -1429,6 +1435,7 @@ const Lanyard = ({
       const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
       last = now;
       time += dt;
+      if (sim.grab) lastActiveAt = now;
       const reduced = getReducedMotion();
       const body = sim.body;
       const activeMotion =
@@ -1446,7 +1453,7 @@ const Lanyard = ({
         placeHanging(sim, layout, false);
       }
 
-      const settledThreshold = reduced ? 0.16 : 0.35;
+      const settledThreshold = reduced ? 0.14 : 0.28;
       const resting =
         (reduced && !activeMotion) ||
         (sim.calm > settledThreshold && !sim.grab && current.breeze === 0);
@@ -1465,7 +1472,6 @@ const Lanyard = ({
     const start = () => {
       if (raf || !visible || !pageVisible || !alive) return;
       sim.calm = 0;
-      sim.lowEnergy = 0;
       last = performance.now();
       raf = requestAnimationFrame(tick);
     };
@@ -1652,7 +1658,8 @@ const Lanyard = ({
             callbacksRef.current.onSwitchActivate?.();
           }
         } else if (!cancelled) {
-          if (!getReducedMotion()) bumpBreeze(2200);
+          if (!getReducedMotion()) bumpBreeze(1200);
+          else lastActiveAt = performance.now();
           if (capturedPress.primed && !settingsRef.current?.isLocked) {
             callbacksRef.current.onSwitchActivate?.();
           }

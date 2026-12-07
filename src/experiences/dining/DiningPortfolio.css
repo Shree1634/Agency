@@ -1,0 +1,304 @@
+/* Dining Experience - Featured Portfolio Folio -------------- */
+.d-portfolio__header {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-8) var(--space-12);
+  align-items: end;
+  margin-bottom: var(--space-12);
+}
+
+.d-portfolio__heading {
+  margin-top: var(--space-4);
+}
+
+.d-portfolio__intro {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--d-ink-muted);
+  max-width: 440px;
+}
+
+.d-portfolio-folio {
+  position: relative;
+  background-color: var(--d-warm-white);
+  border: 1px solid var(--d-brass-border);
+  border-radius: var(--d-radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--d-shadow-md);
+  transition:
+    border-color 220ms var(--d-ease),
+    box-shadow 220ms var(--d-ease),
+    transform 220ms var(--d-ease);
+}
+
+.d-portfolio-folio:hover {
+  border-color: var(--d-terracotta);
+  box-shadow: var(--d-shadow-lg);
+  transform: translateY(-3px);
+}
+
+.d-portfolio-folio__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--space-8);
+  align-items: stretch;
+}
+
+.d-portfolio-folio__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.d-portfolio-folio__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.d-portfolio-folio__num {
+  font-family: var(--d-font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--d-warm-white);
+  background-color: var(--d-forest);
+  padding: 0.28rem 0.62rem;
+  border-radius: var(--d-radius-xs);
+}
+
+.d-portfolio-folio__category {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--d-brass-ink);
+  background-color: var(--d-brass-tint);
+  border: 1px solid var(--d-brass-border);
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--d-radius-xs);
+}
+
+.d-portfolio-folio__title {
+  font-family: var(--d-font-display);
+  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--d-espresso);
+  margin-bottom: var(--space-3);
+}
+
+.d-portfolio-folio__desc {
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--d-espresso);
+  margin-bottom: var(--space-2);
+}
+
+.d-portfolio-folio__overview {
+  font-size: 0.92rem;
+  line-height: 1.72;
+  color: var(--d-ink-muted);
+}
+
+.d-portfolio-folio__capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.d-portfolio-folio__cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--d-espresso);
+  background-color: var(--d-cream);
+  border: 1px solid var(--d-rule);
+  border-radius: var(--d-radius-xs);
+  padding: 0.42rem 0.68rem;
+}
+
+.d-portfolio-folio__cap svg {
+  color: var(--d-terracotta-ink);
+  flex-shrink: 0;
+}
+
+.d-portfolio-folio__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--d-rule);
+}
+
+.d-portfolio-folio__domain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.d-portfolio-folio__domain-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--d-ink-faint);
+}
+
+.d-portfolio-folio__domain-val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--d-espresso);
+}
+
+/* Native anchor styling on full Dining portfolio card */
+.d-portfolio-folio {
+  display: block;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.d-portfolio-folio__arrow {
+  transition: transform 180ms var(--d-ease);
+}
+
+.d-portfolio-folio:hover .d-portfolio-folio__cta {
+  background-color: var(--d-terracotta-hover);
+  border-color: var(--d-terracotta-hover);
+}
+
+.d-portfolio-folio:hover .d-portfolio-folio__arrow {
+  transform: translate(2px, -2px);
+}
+
+.d-portfolio-folio:focus-visible {
+  outline: 2px solid var(--d-brass);
+  outline-offset: 4px;
+}
+
+/* Forest Architectural Preview Frame */
+.d-portfolio-plate {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--d-forest-deep);
+  border: 1px solid rgba(168, 139, 89, 0.42);
+  border-radius: var(--d-radius-md);
+  overflow: hidden;
+  box-shadow: var(--d-shadow-dark);
+}
+
+.d-portfolio-plate__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.78rem 1rem;
+  background-color: rgba(248, 243, 233, 0.06);
+  border-bottom: 1px solid var(--d-rule-cream);
+}
+
+.d-portfolio-plate__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--d-butter);
+}
+
+.d-portfolio-plate__host {
+  font-size: 0.74rem;
+  color: var(--d-ink-cream-muted);
+}
+
+.d-portfolio-plate__stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.d-portfolio-plate__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.d-portfolio-plate__band {
+  transition: fill 220ms var(--d-ease);
+}
+
+.d-portfolio-folio:hover .d-portfolio-plate__band {
+  fill: rgba(233, 200, 120, 0.36);
+}
+
+.d-portfolio-plate__legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--d-rule-cream);
+}
+
+.d-portfolio-plate__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  color: var(--d-ink-cream-muted);
+}
+
+.d-portfolio-plate__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.d-portfolio-plate__swatch--butter { background-color: var(--d-butter); }
+.d-portfolio-plate__swatch--terracotta { background-color: var(--d-terracotta); }
+.d-portfolio-plate__swatch--moss { background-color: var(--d-moss); }
+
+@media (max-width: 960px) {
+  .d-portfolio__header {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .d-portfolio-folio {
+    padding: var(--space-6);
+  }
+
+  .d-portfolio-folio__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .d-portfolio-folio {
+    padding: var(--space-5);
+  }
+
+  .d-portfolio-folio__footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .d-portfolio-folio__cta {
+    width: 100%;
+  }
+}

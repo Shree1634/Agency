@@ -114,13 +114,18 @@ export default function Navbar({
 
     if (window.location.pathname !== '/' && onNavigate) {
       onNavigate('/');
-      setTimeout(() => {
+      const scrollWhenReady = (attempts = 0) => {
         const target = document.querySelector(href);
         if (target) {
           const top = target.getBoundingClientRect().top + window.scrollY - offset;
           window.scrollTo({ top, behavior: 'smooth' });
+          return;
         }
-      }, 90);
+        if (attempts < 20) {
+          setTimeout(() => scrollWhenReady(attempts + 1), 45);
+        }
+      };
+      setTimeout(() => scrollWhenReady(0), 60);
       return;
     }
 

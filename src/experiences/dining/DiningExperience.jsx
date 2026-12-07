@@ -2,6 +2,7 @@ import DiningHero from './DiningHero';
 import DiningServices from './DiningServices';
 import DiningWhyUs from './DiningWhyUs';
 import DiningProcess from './DiningProcess';
+import DiningPortfolio from './DiningPortfolio';
 import DiningAbout from './DiningAbout';
 import {
   DiningClosingCta,
@@ -18,6 +19,8 @@ export default function DiningExperience({ onNavigate }) {
         <DiningServices />
         <DiningWhyUs />
         <DiningProcess />
+        <div className="d-hairline-divider" aria-hidden="true" />
+        <DiningPortfolio />
         <DiningAbout />
         <DiningClosingCta onNavigate={onNavigate} />
         <DiningContact />

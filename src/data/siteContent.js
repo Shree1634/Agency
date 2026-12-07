@@ -10,6 +10,7 @@ export const BRAND = {
   navLinks: [
     { label: 'Home', href: '#home' },
     { label: 'Services', href: '#services' },
+    { label: 'Portfolio', href: '#portfolio' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
@@ -125,6 +126,33 @@ export const PROCESS_SECTION = {
   eyebrow: 'How We Work',
   headingLine1: 'A structured path',
   headingLine2: 'from discovery to launch.',
+};
+
+export const PORTFOLIO_CONTENT = {
+  eyebrow: 'Selected Work',
+  headingLine1: 'Live digital platforms',
+  headingLine2: 'engineered for buyers.',
+  intro:
+    'Every build is tailored to real commercial outcomes. Explore our first featured release crafted for property presentation and buyer exploration.',
+  featuredProject: {
+    index: '01',
+    title: 'Real Estate',
+    category: 'Real Estate / Interactive Web Experience',
+    description:
+      'An immersive digital property showcase designed to help prospective buyers explore a residential development.',
+    overview:
+      'Built as an interactive showcase uniting cinematic video, building exploration, floor selection, apartment views, and room galleries.',
+    capabilities: [
+      { label: 'Cinematic Video', iconKey: 'film' },
+      { label: 'Building Exploration', iconKey: 'building' },
+      { label: 'Floor Selection', iconKey: 'layers' },
+      { label: 'Apartment Views', iconKey: 'layout' },
+      { label: 'Room Galleries', iconKey: 'images' },
+    ],
+    url: 'https://realestatemodel.netlify.app',
+    displayHost: 'realestatemodel.netlify.app',
+    ctaLabel: 'View Project',
+  },
 };
 
 export const ABOUT_CONTENT = {
